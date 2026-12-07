@@ -41,7 +41,7 @@ jobs:
           corepack prepare pnpm@11.28.9 --activate
 
       - name: Install project dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --no-frozen-lockfile
 
       - name: Install Capacitor Android
         run: pnpm add -D @capacitor/cli@^7 @capacitor/core@^7 @capacitor/android@^7
