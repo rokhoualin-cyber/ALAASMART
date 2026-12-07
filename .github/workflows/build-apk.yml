@@ -35,11 +35,16 @@ jobs:
       - name: Install Android platform and build tools
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
+      - name: Setup pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@11.28.9 --activate
+
       - name: Install project dependencies
-        run: npm install --legacy-peer-deps
+        run: pnpm install --frozen-lockfile
 
       - name: Install Capacitor Android
-        run: npm install --no-save --legacy-peer-deps @capacitor/cli@^7 @capacitor/core@^7 @capacitor/android@^7
+        run: pnpm add -D @capacitor/cli@^7 @capacitor/core@^7 @capacitor/android@^7
 
       - name: Configure environment
         run: cp env.example .env
