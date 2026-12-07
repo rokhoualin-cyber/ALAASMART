@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build a debug APK for ALAASMART from the repository root.
+# Build a debug APK for ISLAM SMART from the repository root.
 set -euo pipefail
 cd "$(dirname "$0")"
 
