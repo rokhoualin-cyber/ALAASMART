@@ -1,7 +1,7 @@
-/** Configuration Capacitor propre à ALAASMART (distinct de ROKHOU CINEMA). */
+/** Configuration Capacitor propre à ALAA SMART. */
 const config = {
   appId: "com.alaasmart.app",
-  appName: "ALAASMART",
+  appName: "ALAA SMART",
   webDir: "dist",
   android: {
     allowMixedContent: true,

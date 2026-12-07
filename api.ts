@@ -160,7 +160,7 @@ export async function fetchPairingSession(code: string): Promise<PairingSession 
 export async function consumePairingSession(id: string): Promise<void> {
   const { error } = await supabase
     .from('pairing_sessions')
-    .update({ status: 'consumed' })
+    .update({ status: 'consumed', payload: null })
     .eq('id', id);
   if (error) throw error;
 }

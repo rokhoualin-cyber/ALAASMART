@@ -173,6 +173,7 @@ export default function SubscriptionsPage() {
     setPairOpen(true);
     setPairError('');
     setPairQr('');
+    setPairCode('');
     setPairStatus('waiting');
     const random = new Uint32Array(1);
     crypto.getRandomValues(random);
