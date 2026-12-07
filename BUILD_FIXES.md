@@ -13,3 +13,5 @@ CI and local APK builds now prefer the checked-in pnpm lockfile.
 The Vite resolver now handles flattened internal alias paths such as components, contexts, pages, and services.
 
 CI install is allowed to refresh the existing pnpm lockfile because the original flattened upload had a stale importer.
+
+The Supabase JS client was upgraded to a compatible current v2 release after the old bundle exposed missing re-export errors.
