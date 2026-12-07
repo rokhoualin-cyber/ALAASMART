@@ -38,7 +38,7 @@ export default function AboutPage() {
             </span>
             <div className="min-w-0">
               <p className="font-heading text-base font-extrabold tracking-[0.16em] text-foreground">
-                ALAA SMART
+                ISLAM SMART
               </p>
               <p className="mt-1 text-pretty text-[12px] leading-relaxed text-muted-foreground">
                 {t('about.description')}
