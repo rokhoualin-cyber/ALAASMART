@@ -9,3 +9,5 @@ CI now uses the current Android SDK setup action and installs API 35 build tools
 The original dependency versions from the uploaded project are retained; only scripts and project name were corrected.
 
 CI and local APK builds now prefer the checked-in pnpm lockfile.
+
+The Vite resolver now handles flattened internal alias paths such as components, contexts, pages, and services.
