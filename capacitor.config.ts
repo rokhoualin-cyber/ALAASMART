@@ -1,7 +1,7 @@
-/** Configuration Capacitor propre à ALAA SMART. */
+/** Configuration Capacitor propre à ISLAM SMART. */
 const config = {
-  appId: "com.alaasmart.app",
-  appName: "ALAA SMART",
+  appId: "com.islamsmart.app",
+  appName: "ISLAM SMART",
   webDir: "dist",
   android: {
     allowMixedContent: true,
