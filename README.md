@@ -41,4 +41,4 @@ La migration SQL est dans `supabase/migrations`. Vérifiez d'abord si le schéma
 
 ## Portée du couplage QR
 
-Le téléphone peut transmettre un abonnement Xtream, M3U/M3U8 ou Stalker au téléviseur via Supabase, même sur des réseaux différents. Le téléphone ne reçoit aucun droit de modifier les réglages du téléviseur.
+Le QR code ouvre directement une page de saisie hébergée par l'Edge Function `pair-submit` sur Supabase : le téléphone n'a pas besoin d'installer l'application ni d'être sur le même réseau. Le code comporte 8 chiffres, expire après 10 minutes et ne peut être utilisé qu'une fois. La fonction insère l'abonnement pour le compte du téléviseur dans une transaction SQL ; aucun mot de passe n'est conservé dans la session de couplage. Le téléphone ne reçoit aucun droit de modifier les réglages du téléviseur.

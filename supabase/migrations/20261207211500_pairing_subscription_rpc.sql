@@ -21,7 +21,7 @@ DECLARE
   v_m3u_url text;
   v_mac_address text;
 BEGIN
-  IF p_code IS NULL OR p_code !~ '^[0-9]{6}$' THEN
+  IF p_code IS NULL OR p_code !~ '^[0-9]{8}$' THEN
     RETURN jsonb_build_object('ok', false, 'error', 'invalid_code');
   END IF;
 

@@ -41,11 +41,11 @@ export default function PairPage() {
   const [done, setDone] = useState(false);
 
   useEffect(() => {
-    setSessionState(code && /^\d{6}$/.test(code) ? 'valid' : 'invalid');
+    setSessionState(code && /^\d{8}$/.test(code) ? 'valid' : 'invalid');
   }, [code]);
 
   const submit = async () => {
-    if (!code || !/^\d{6}$/.test(code)) {
+    if (!code || !/^\d{8}$/.test(code)) {
       setError('Code de couplage invalide.');
       return;
     }

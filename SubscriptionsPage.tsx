@@ -188,13 +188,15 @@ export default function SubscriptionsPage() {
     setPairExpiresAt(null);
     const random = new Uint32Array(1);
     crypto.getRandomValues(random);
-    const code = String(100000 + (random[0] % 900000));
+    const code = String(10000000 + (random[0] % 90000000));
     try {
       const session = await createPairingSession(code);
       const expiry = Date.parse(session.expires_at);
       setPairExpiresAt(Number.isFinite(expiry) ? expiry : null);
       setPairCode(code);
-      const url = `${window.location.origin}/pair/${code}`;
+      const supabaseUrl = String(import.meta.env.VITE_SUPABASE_URL ?? '').replace(/\/+$/, '');
+      if (!supabaseUrl) throw new Error(t('subs.qrUnavailable'));
+      const url = `${supabaseUrl}/functions/v1/pair-submit?code=${code}`;
       const dataUrl = await QRCode.toDataURL(url, {
         width: 320,
         margin: 1,

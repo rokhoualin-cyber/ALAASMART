@@ -4,4 +4,4 @@ project_id = "itfsaxkyoyongbkvikjs"
 verify_jwt = true
 
 [functions.pair-submit]
-verify_jwt = true
+verify_jwt = false
