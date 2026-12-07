@@ -102,8 +102,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setSubscriptions(await fetchSubscriptions());
     } catch (error) {
       console.error('Abonnements indisponibles :', error);
+      toast.error(translate(lang, 'common.error'));
     }
-  }, []);
+  }, [lang]);
 
   useEffect(() => {
     if (authLoading) return;
@@ -116,17 +117,34 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
     const load = async () => {
       try {
-        const [settingsRow, subs, favs, hist] = await Promise.all([
-          fetchSettings(),
-          fetchSubscriptions(),
-          fetchFavorites(),
-          fetchWatchHistory(),
-        ]);
+        const [settingsResult, subscriptionsResult, favoritesResult, historyResult] =
+          await Promise.allSettled([
+            fetchSettings(),
+            fetchSubscriptions(),
+            fetchFavorites(),
+            fetchWatchHistory(),
+          ]);
         if (cancelled) return;
-        if (settingsRow) setSettings(settingsRow);
-        setSubscriptions(subs);
-        setFavorites(favs);
-        setHistory(hist);
+        if (settingsResult.status === 'fulfilled' && settingsResult.value) {
+          setSettings(settingsResult.value);
+        } else if (settingsResult.status === 'rejected') {
+          console.error('Réglages indisponibles :', settingsResult.reason);
+        }
+        if (subscriptionsResult.status === 'fulfilled') {
+          setSubscriptions(subscriptionsResult.value);
+        } else {
+          console.error('Abonnements indisponibles :', subscriptionsResult.reason);
+        }
+        if (favoritesResult.status === 'fulfilled') {
+          setFavorites(favoritesResult.value);
+        } else {
+          console.error('Favoris indisponibles :', favoritesResult.reason);
+        }
+        if (historyResult.status === 'fulfilled') {
+          setHistory(historyResult.value);
+        } else {
+          console.error('Historique indisponible :', historyResult.reason);
+        }
       } catch (error) {
         console.error('Chargement des données impossible :', error);
       } finally {
@@ -142,15 +160,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const updateSettings = useCallback(
     async (patch: AppSettingsUpdate) => {
+      const previous = settings;
       setSettings((prev) => ({ ...prev, ...patch }) as AppSettings);
       try {
         await upsertSettings(patch);
       } catch (error) {
+        setSettings(previous);
         console.error('Enregistrement des réglages impossible :', error);
         toast.error(translate(lang, 'common.error'));
       }
     },
-    [lang],
+    [lang, settings],
   );
 
   const setLang = useCallback(
@@ -240,13 +260,37 @@ export function AppProvider({ children }: { children: ReactNode }) {
   );
 
   const saveProgress = useCallback(async (payload: WatchHistoryInsert) => {
+    if (!user) return;
     try {
       await saveWatchProgress(payload);
-      setHistory(await fetchWatchHistory());
+      const now = new Date().toISOString();
+      setHistory((previous) => {
+        const matches = (item: WatchHistory) =>
+          item.kind === payload.kind &&
+          item.media_id === payload.media_id &&
+          item.season === (payload.season ?? null) &&
+          item.episode === (payload.episode ?? null);
+        const existing = previous.find(matches);
+        const next: WatchHistory = {
+          id: existing?.id ?? crypto.randomUUID(),
+          owner_id: user.id,
+          kind: payload.kind,
+          media_id: payload.media_id,
+          title: payload.title,
+          poster: payload.poster ?? null,
+          season: payload.season ?? null,
+          episode: payload.episode ?? null,
+          position_seconds: payload.position_seconds,
+          duration_seconds: payload.duration_seconds,
+          created_at: existing?.created_at ?? now,
+          updated_at: now,
+        };
+        return [next, ...previous.filter((item) => !matches(item))].slice(0, 50);
+      });
     } catch (error) {
       console.error('Progression non enregistrée :', error);
     }
-  }, []);
+  }, [user]);
 
   const unlockParental = useCallback(
     (pin: string) => {

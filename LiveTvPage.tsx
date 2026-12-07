@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import {
   Grid2x2,
   Heart,
+  Lock,
   Play,
   Search,
   SkipBack,
@@ -15,12 +16,14 @@ import { useApp } from '@/contexts/AppContext';
 import { Artwork, Monogram } from '@/components/tv/Artwork';
 import { ChannelTile } from '@/components/tv/cards';
 import { PlayerOverlay, type PlayerTrack } from '@/components/tv/PlayerOverlay';
+import { PinDialog } from '@/components/tv/PinDialog';
 import { Input } from '@/components/ui/input';
 import { bouquets, channels, countries, type Channel } from '@/data/catalog';
 
 export default function LiveTvPage() {
-  const { t, lang, isFavorite, toggleFavorite } = useApp();
+  const { t, lang, isFavorite, toggleFavorite, settings, parentalUnlocked, lockParental } = useApp();
   const [params, setParams] = useSearchParams();
+  const [pinOpen, setPinOpen] = useState(false);
 
   const [country, setCountry] = useState<string>('all');
   const [bouquet, setBouquet] = useState<string>('all');
@@ -36,20 +39,29 @@ export default function LiveTvPage() {
     if (fromUrl) setSelectedId(fromUrl);
   }, [params]);
 
+  const adultBouquetIds = useMemo(
+    () => new Set(bouquets.filter((item) => item.adult).map((item) => item.id)),
+    [],
+  );
+  const visibleChannels = useMemo(() => {
+    if (!settings.parental_locked || parentalUnlocked) return channels;
+    return channels.filter((channel) => !channel.bouquetIds.some((id) => adultBouquetIds.has(id)));
+  }, [adultBouquetIds, parentalUnlocked, settings.parental_locked]);
+
   const filtered = useMemo(() => {
     const term = query.trim().toLowerCase();
-    return channels.filter((channel) => {
+    return visibleChannels.filter((channel) => {
       if (country !== 'all' && channel.countryCode !== country) return false;
       if (bouquet !== 'all' && !channel.bouquetIds.includes(bouquet)) return false;
       if (favoritesOnly && !isFavorite(channel.id)) return false;
       if (term && !channel.name.toLowerCase().includes(term)) return false;
       return true;
     });
-  }, [country, bouquet, query, favoritesOnly, isFavorite]);
+  }, [country, bouquet, query, favoritesOnly, isFavorite, visibleChannels]);
 
   const selected = useMemo(
-    () => channels.find((c) => c.id === selectedId) ?? filtered[0] ?? channels[0],
-    [selectedId, filtered],
+    () => visibleChannels.find((c) => c.id === selectedId) ?? filtered[0] ?? visibleChannels[0] ?? channels[0],
+    [selectedId, filtered, visibleChannels],
   );
 
   const selectedIndex = filtered.findIndex((c) => c.id === selected.id);
@@ -71,7 +83,7 @@ export default function LiveTvPage() {
       id: channel.id,
       title: channel.name,
       subtitle: `${channel.quality} · #${channel.number}`,
-      artwork: `https://picsum.photos/seed/rokhou-ch-${channel.id}/1600/900`,
+      artwork: `https://picsum.photos/seed/alaasmart-ch-${channel.id}/1600/900`,
       hue: channel.hue,
       live: true,
       favorite: isFavorite(channel.id),
@@ -79,10 +91,11 @@ export default function LiveTvPage() {
   };
 
   const multiChannels = useMemo(() => {
-    const pool = filtered.length >= 4 ? filtered : channels;
+    const pool = filtered.length >= 4 ? filtered : visibleChannels;
+    if (pool.length === 0) return [];
     const start = Math.max(0, pool.findIndex((c) => c.id === selected.id));
-    return Array.from({ length: 4 }, (_, i) => pool[(start + i) % pool.length]);
-  }, [filtered, selected]);
+    return Array.from({ length: Math.min(4, pool.length) }, (_, i) => pool[(start + i) % pool.length]);
+  }, [filtered, selected, visibleChannels]);
 
   const countryName = (code: string) => {
     const found = countries.find((c) => c.code === code);
@@ -98,6 +111,18 @@ export default function LiveTvPage() {
           </h1>
           <p className="mt-0.5 text-xs text-muted-foreground">{t('live.subtitle')}</p>
         </div>
+        <div className="flex flex-wrap items-center gap-2">
+        {settings.parental_locked ? (
+          <button
+            type="button"
+            data-focusable="true"
+            onClick={() => (parentalUnlocked ? lockParental() : setPinOpen(true))}
+            className="inline-flex items-center gap-2 rounded-sm border border-border px-3 py-2 text-[12px] text-foreground transition-colors focus:border-primary focus:text-primary focus:outline-none"
+          >
+            <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+            {parentalUnlocked ? t('common.close') : t('kids.unlock')}
+          </button>
+        ) : null}
         <button
           type="button"
           data-focusable="true"
@@ -112,6 +137,7 @@ export default function LiveTvPage() {
           <Grid2x2 className="h-3.5 w-3.5" aria-hidden="true" />
           {multiView ? t('live.exitMultiview') : t('live.multiview')}
         </button>
+        </div>
       </div>
 
       <div className="mb-4 space-y-2">
@@ -448,6 +474,14 @@ export default function LiveTvPage() {
           }}
         />
       ) : null}
+
+      <PinDialog
+        open={pinOpen}
+        onOpenChange={setPinOpen}
+        onSuccess={() => setPinOpen(false)}
+        title={t('kids.locked')}
+        description={t('kids.lockedHint')}
+      />
 
       {multiView ? (
         <button

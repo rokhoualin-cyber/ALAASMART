@@ -1,6 +1,14 @@
 {
-  "include": ["./src"],
-  "exclude": ["./src/**/*.test.ts", "./src/**/*.spec.ts", "./src/components/ui", "./src/__tests__"],
+  "include": ["./*.ts", "./*.tsx", "./*.d.ts"],
+  "exclude": [
+    "node_modules",
+    "android",
+    "dist",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "setup.ts",
+    "setup.browser.ts"
+  ],
   "compilerOptions": {
     "jsx": "react-jsx",
     "moduleResolution": "bundler",
@@ -11,8 +19,11 @@
     "skipLibCheck": true,
     "strictNullChecks": true,
     "noEmit": true,
+    "esModuleInterop": true,
+    "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"]
-    }
+      "@/*": ["./*"]
+    },
+    "typeRoots": ["./node_modules/@types", "./node_modules"]
   }
 }

@@ -2,11 +2,20 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { CheckCircle2, Link2, Radio, Server, ShieldCheck } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { fetchPairingSession, submitPairingPayload } from '@/services/api';
+import { submitPairingPayload } from '@/services/api';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import type { SubscriptionType } from '@/types/types';
+
+function isHttpUrl(value: string): boolean {
+  try {
+    const parsed = new URL(value);
+    return (parsed.protocol === 'http:' || parsed.protocol === 'https:') && Boolean(parsed.hostname);
+  } catch {
+    return false;
+  }
+}
 
 const TYPES: { id: SubscriptionType; label: string; icon: typeof Server }[] = [
   { id: 'xtream', label: 'Xtream Codes', icon: Server },
@@ -19,7 +28,7 @@ export default function PairPage() {
   const { code } = useParams<{ code: string }>();
   const navigate = useNavigate();
 
-  const [sessionState, setSessionState] = useState<'checking' | 'valid' | 'invalid' | 'used'>('checking');
+  const [sessionState, setSessionState] = useState<'checking' | 'valid' | 'invalid'>('checking');
   const [type, setType] = useState<SubscriptionType>('xtream');
   const [name, setName] = useState('');
   const [serverUrl, setServerUrl] = useState('');
@@ -32,65 +41,53 @@ export default function PairPage() {
   const [done, setDone] = useState(false);
 
   useEffect(() => {
-    let cancelled = false;
-    const check = async () => {
-      if (!code) {
-        setSessionState('invalid');
-        return;
-      }
-      try {
-        const session = await fetchPairingSession(code);
-        if (cancelled) return;
-        if (!session) setSessionState('invalid');
-        else if (session.status !== 'waiting') setSessionState('used');
-        else setSessionState('valid');
-      } catch {
-        if (!cancelled) setSessionState('invalid');
-      }
-    };
-    void check();
-    return () => {
-      cancelled = true;
-    };
+    setSessionState(code && /^\d{6}$/.test(code) ? 'valid' : 'invalid');
   }, [code]);
 
   const submit = async () => {
-    if (!code) return;
+    if (!code || !/^\d{6}$/.test(code)) {
+      setError('Code de couplage invalide.');
+      return;
+    }
     if (!name.trim()) {
       setError('Indiquez un nom pour cet abonnement.');
       return;
     }
-    if (type === 'xtream' && (!serverUrl.trim() || !username.trim() || !password.trim())) {
-      setError('Serveur, identifiant et mot de passe sont requis.');
+    if (type === 'xtream' && (!isHttpUrl(serverUrl.trim()) || !username.trim() || !password.trim())) {
+      setError('Serveur HTTP(S), identifiant et mot de passe sont requis.');
       return;
     }
-    if ((type === 'm3u' || type === 'm3u8') && !/^https?:\/\/.+/i.test(m3uUrl.trim())) {
-      setError('Le lien de la playlist doit commencer par http:// ou https://');
+    if ((type === 'm3u' || type === 'm3u8') && !isHttpUrl(m3uUrl.trim())) {
+      setError('Le lien de la playlist doit être une adresse HTTP ou HTTPS valide.');
       return;
     }
-    if (type === 'stalker' && !/^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$/.test(mac.trim())) {
-      setError('Adresse MAC invalide (format 00:1A:79:XX:XX:XX).');
+    if (type === 'stalker' && (!isHttpUrl(serverUrl.trim()) || !/^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$/.test(mac.trim()))) {
+      setError('Adresse du portail HTTP(S) et adresse MAC valide sont requises.');
       return;
     }
 
     setSending(true);
     setError('');
-    const result = await submitPairingPayload(code, {
-      name: name.trim(),
-      type,
-      server_url: serverUrl.trim() || null,
-      username: username.trim() || null,
-      password: password || null,
-      m3u_url: m3uUrl.trim() || null,
-      mac_address: mac.trim().toUpperCase() || null,
-    });
-    setSending(false);
-
-    if (result.ok) {
-      setDone(true);
-      return;
+    try {
+      const result = await submitPairingPayload(code, {
+        name: name.trim(),
+        type,
+        server_url: serverUrl.trim() || null,
+        username: username.trim() || null,
+        password: password || null,
+        m3u_url: m3uUrl.trim() || null,
+        mac_address: mac.trim().toUpperCase() || null,
+      });
+      if (result.ok) {
+        setDone(true);
+        return;
+      }
+      setError(result.error ?? "L'envoi a échoué. Vérifiez le code affiché sur le téléviseur.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "L'envoi a échoué. Réessayez.");
+    } finally {
+      setSending(false);
     }
-    setError(result.error ?? "L'envoi a échoué. Vérifiez le code affiché sur le téléviseur.");
   };
 
   return (
@@ -113,19 +110,6 @@ export default function PairPage() {
             <p className="mt-1 text-pretty text-xs text-muted-foreground">
               Le code affiché sur le téléviseur est invalide ou a expiré. Relancez le couplage depuis
               l'écran Abonnements du téléviseur.
-            </p>
-            <Button variant="outline" className="mt-4" onClick={() => navigate('/')}>
-              Retour à l'accueil
-            </Button>
-          </div>
-        ) : null}
-
-        {sessionState === 'used' ? (
-          <div className="rounded-md border border-border bg-card p-4 text-center">
-            <p className="text-sm font-medium text-foreground">Code déjà utilisé</p>
-            <p className="mt-1 text-pretty text-xs text-muted-foreground">
-              Cette session de couplage a déjà été consommée. Générez un nouveau QR code sur le
-              téléviseur.
             </p>
             <Button variant="outline" className="mt-4" onClick={() => navigate('/')}>
               Retour à l'accueil

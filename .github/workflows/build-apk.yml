@@ -46,6 +46,9 @@ jobs:
       - name: Install Capacitor Android
         run: pnpm add -D @capacitor/cli@^7 @capacitor/core@^7 @capacitor/android@^7
 
+      - name: Run TypeScript, lint and smoke checks
+        run: pnpm run lint
+
       - name: Configure environment
         run: cp env.example .env
 

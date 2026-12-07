@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import QRCode from 'qrcode';
 import {
@@ -92,6 +92,7 @@ export default function SubscriptionsPage() {
   const [pairQr, setPairQr] = useState('');
   const [pairError, setPairError] = useState('');
   const [pairStatus, setPairStatus] = useState<'waiting' | 'received'>('waiting');
+  const pairPollInFlight = useRef(false);
 
   const openCreate = () => {
     setEditing(null);
@@ -173,7 +174,9 @@ export default function SubscriptionsPage() {
     setPairError('');
     setPairQr('');
     setPairStatus('waiting');
-    const code = String(Math.floor(100000 + Math.random() * 900000));
+    const random = new Uint32Array(1);
+    crypto.getRandomValues(random);
+    const code = String(100000 + (random[0] % 900000));
     try {
       await createPairingSession(code);
       setPairCode(code);
@@ -215,6 +218,8 @@ export default function SubscriptionsPage() {
   useEffect(() => {
     if (!pairOpen || !pairCode || pairStatus === 'received') return;
     const id = window.setInterval(() => {
+      if (pairPollInFlight.current) return;
+      pairPollInFlight.current = true;
       void (async () => {
         try {
           const session = await fetchPairingSession(pairCode);
@@ -225,6 +230,8 @@ export default function SubscriptionsPage() {
           }
         } catch {
           /* le téléviseur réessaiera au prochain cycle */
+        } finally {
+          pairPollInFlight.current = false;
         }
       })();
     }, 3000);
