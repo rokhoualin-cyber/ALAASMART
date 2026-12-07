@@ -79,6 +79,7 @@ export default function PairPage() {
         mac_address: mac.trim().toUpperCase() || null,
       });
       if (result.ok) {
+        setPassword('');
         setDone(true);
         return;
       }

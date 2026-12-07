@@ -46,6 +46,14 @@ jobs:
       - name: Install Capacitor Android
         run: pnpm add -D @capacitor/cli@^7 @capacitor/core@^7 @capacitor/android@^7
 
+      - name: Setup Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Validate Supabase Edge Functions
+        run: deno check supabase/functions/device-auth/index.ts supabase/functions/pair-submit/index.ts
+
       - name: Run TypeScript, lint and smoke checks
         run: pnpm run lint
 

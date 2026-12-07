@@ -88,9 +88,9 @@ function pairingPage(code: string) {
 
         <div id="xtream-wrap">
           <label for="username">Identifiant</label>
-          <input id="username" maxlength="120" autocomplete="username">
+          <input id="username" maxlength="120" autocomplete="off">
           <label for="password">Mot de passe</label>
-          <input id="password" type="password" maxlength="120" autocomplete="current-password">
+          <input id="password" type="password" maxlength="120" autocomplete="off">
         </div>
 
         <div id="playlist-wrap" hidden>
@@ -100,7 +100,7 @@ function pairingPage(code: string) {
 
         <div id="mac-wrap" hidden>
           <label for="mac">Adresse MAC</label>
-          <input id="mac" maxlength="17" placeholder="00:1A:79:XX:XX:XX" autocapitalize="characters">
+          <input id="mac" maxlength="17" pattern="([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}" placeholder="00:1A:79:XX:XX:XX" autocapitalize="characters">
         </div>
 
         <button id="submit" type="submit">Envoyer au téléviseur</button>
@@ -177,6 +177,7 @@ function pairingPage(code: string) {
             };
             throw new Error(messages[result.error] || 'Envoi impossible. Vérifiez les informations et réessayez.');
           }
+          form.reset();
           form.hidden = true;
           status.className = 'success';
           status.textContent = 'Abonnement ajouté au téléviseur. Vous pouvez fermer cette page.';
@@ -246,7 +247,7 @@ Deno.serve(async (req) => {
     type,
     server_url: clean(raw.server_url),
     username: clean(raw.username, 120),
-    password: clean(raw.password, 120),
+    password: typeof raw.password === 'string' && raw.password.length > 0 ? raw.password.slice(0, 120) : null,
     m3u_url: clean(raw.m3u_url, 800),
     mac_address: clean(raw.mac_address, 40),
   };
