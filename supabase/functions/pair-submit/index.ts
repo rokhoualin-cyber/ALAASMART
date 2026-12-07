@@ -1,3 +1,4 @@
+/// <reference lib="deno.ns" />
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const corsHeaders = {
@@ -177,6 +178,7 @@ function pairingPage(code: string) {
             };
             throw new Error(messages[result.error] || 'Envoi impossible. Vérifiez les informations et réessayez.');
           }
+          form.reset();
           form.reset();
           form.hidden = true;
           status.className = 'success';
