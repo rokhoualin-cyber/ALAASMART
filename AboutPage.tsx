@@ -34,11 +34,11 @@ export default function AboutPage() {
           />
           <div className="relative flex items-start gap-3">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-primary/40 font-heading text-sm font-extrabold text-primary">
-              RC
+              AS
             </span>
             <div className="min-w-0">
               <p className="font-heading text-base font-extrabold tracking-[0.16em] text-foreground">
-                ROKHOU CINEMA
+                ALAA SMART
               </p>
               <p className="mt-1 text-pretty text-[12px] leading-relaxed text-muted-foreground">
                 {t('about.description')}

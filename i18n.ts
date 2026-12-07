@@ -3,7 +3,7 @@ import type { Language } from '@/types/types';
 type Dict = Record<string, string>;
 
 const ar: Dict = {
-  'app.name': 'ROKHOU CINEMA',
+  'app.name': 'ALAA SMART',
   'app.tagline': 'سينما في منزلك',
   'app.loading': 'جارٍ تجهيز الشاشة',
   'app.skip': 'تخطي',
@@ -210,7 +210,7 @@ const ar: Dict = {
   'settings.parentalHint': 'رمز من 4 أرقام لقفل محتوى البالغين',
   'settings.exit': 'الخروج من التطبيق',
   'settings.exitConfirm': 'تأكيد الخروج',
-  'settings.exitHint': 'هل تريد إغلاق ROKHOU CINEMA؟',
+  'settings.exitHint': 'هل تريد إغلاق ALAA SMART؟',
   'settings.quality.auto': 'تلقائي',
   'settings.quality.4k': '4K',
   'settings.quality.1080': '1080p',
@@ -230,7 +230,7 @@ const ar: Dict = {
   'settings.keyboardHint': 'الأسهم للتنقل · Enter للاختيار · Esc للرجوع',
 
   'about.title': 'حول التطبيق',
-  'about.subtitle': 'ROKHOU CINEMA — تجربة IPTV سينمائية',
+  'about.subtitle': 'ALAA SMART — تجربة IPTV سينمائية',
   'about.version': 'الإصدار',
   'about.build': 'رقم البناء',
   'about.devices': 'الأجهزة المدعومة',
@@ -239,7 +239,7 @@ const ar: Dict = {
   'about.partial': 'دعم جزئي',
   'about.planned': 'قيد التخطيط',
   'about.description':
-    'ROKHOU CINEMA واجهة IPTV سينمائية لإدارة اشتراكاتك ومشاهدة القنوات والأفلام والمسلسلات على شاشة واحدة. يعمل التطبيق ببيانات تجريبية عند عدم وجود اشتراك، ويمكنك إضافة مزوّدك عبر Xtream Codes أو M3U أو M3U8 أو Stalker Portal.',
+    'ALAA SMART واجهة IPTV سينمائية لإدارة اشتراكاتك ومشاهدة القنوات والأفلام والمسلسلات على شاشة واحدة. يعمل التطبيق ببيانات تجريبية عند عدم وجود اشتراك، ويمكنك إضافة مزوّدك عبر Xtream Codes أو M3U أو M3U8 أو Stalker Portal.',
   'about.legal': 'لا يوفّر التطبيق أي محتوى. أنت مسؤول عن استخدام اشتراك مرخّص.',
   'about.device.androidtv': 'Android TV',
   'about.device.tvbox': 'Android TV Box',
@@ -255,7 +255,7 @@ const ar: Dict = {
   'about.test.parental': 'الرقابة الأبوية',
 
   'pair.title': 'ربط الشاشة',
-  'pair.subtitle': 'أرسل اشتراكك إلى شاشة ROKHOU CINEMA',
+  'pair.subtitle': 'أرسل اشتراكك إلى شاشة ALAA SMART',
   'pair.code': 'رمز الربط',
   'pair.invalid': 'رمز غير صالح أو منتهي الصلاحية',
   'pair.onlySubscription': 'هذه الصفحة تسمح بإضافة اشتراك فقط. لا يمكنها تعديل إعدادات الشاشة.',
@@ -287,7 +287,7 @@ const ar: Dict = {
   'common.saving': 'جارٍ الحفظ…',
   'about.features': 'المزايا',
   'about.supported': 'مدعوم',
-  'about.legalText': 'ROKHOU CINEMA مشغل IPTV لا يوفّر أي قنوات أو محتوى. أنت مسؤول عن امتلاك حقوق الاشتراكات والمحتوى الذي تشغّله.',
+  'about.legalText': 'ALAA SMART مشغل IPTV لا يوفّر أي قنوات أو محتوى. أنت مسؤول عن امتلاك حقوق الاشتراكات والمحتوى الذي تشغّله.',
   'settings.general': 'عام',
   'settings.engine': 'محرك التشغيل',
   'settings.engineHint': 'المحرك المستخدم لتشغيل القنوات والأفلام',
@@ -331,7 +331,7 @@ const ar: Dict = {
 };
 
 const fr: Dict = {
-  'app.name': 'ROKHOU CINEMA',
+  'app.name': 'ALAA SMART',
   'app.tagline': 'Le cinéma chez vous',
   'app.loading': 'Préparation de l’écran',
   'app.skip': 'Passer',
@@ -538,7 +538,7 @@ const fr: Dict = {
   'settings.parentalHint': 'Code à 4 chiffres pour verrouiller le contenu adulte',
   'settings.exit': 'Quitter l’application',
   'settings.exitConfirm': 'Confirmer la sortie',
-  'settings.exitHint': 'Fermer ROKHOU CINEMA ?',
+  'settings.exitHint': 'Fermer ALAA SMART ?',
   'settings.quality.auto': 'Auto',
   'settings.quality.4k': '4K',
   'settings.quality.1080': '1080p',
@@ -558,7 +558,7 @@ const fr: Dict = {
   'settings.keyboardHint': 'Flèches · Entrée · Échap',
 
   'about.title': 'À propos',
-  'about.subtitle': 'ROKHOU CINEMA — une expérience IPTV cinématographique',
+  'about.subtitle': 'ALAA SMART — une expérience IPTV cinématographique',
   'about.version': 'Version',
   'about.build': 'Build',
   'about.devices': 'Appareils pris en charge',
@@ -567,7 +567,7 @@ const fr: Dict = {
   'about.partial': 'Partiel',
   'about.planned': 'Prévu',
   'about.description':
-    'ROKHOU CINEMA est une interface IPTV cinématographique pour gérer vos abonnements et regarder chaînes, films et séries sur un seul écran. L’application fonctionne avec un catalogue de démonstration sans abonnement ; ajoutez votre fournisseur via Xtream Codes, M3U, M3U8 ou Stalker Portal.',
+    'ALAA SMART est une interface IPTV cinématographique pour gérer vos abonnements et regarder chaînes, films et séries sur un seul écran. L’application fonctionne avec un catalogue de démonstration sans abonnement ; ajoutez votre fournisseur via Xtream Codes, M3U, M3U8 ou Stalker Portal.',
   'about.legal': 'L’application ne fournit aucun contenu. Vous êtes responsable de l’usage d’un abonnement licencié.',
   'about.device.androidtv': 'Android TV',
   'about.device.tvbox': 'Android TV Box',
@@ -583,7 +583,7 @@ const fr: Dict = {
   'about.test.parental': 'Contrôle parental',
 
   'pair.title': 'Connecter l’écran',
-  'pair.subtitle': 'Envoyez votre abonnement à ROKHOU CINEMA',
+  'pair.subtitle': 'Envoyez votre abonnement à ALAA SMART',
   'pair.code': 'Code de connexion',
   'pair.invalid': 'Code invalide ou expiré',
   'pair.onlySubscription': 'Cette page permet uniquement d’ajouter un abonnement. Elle ne peut pas modifier les réglages de l’écran.',
@@ -615,7 +615,7 @@ const fr: Dict = {
   'common.saving': 'Enregistrement…',
   'about.features': 'Fonctionnalités',
   'about.supported': 'Compatible',
-  'about.legalText': 'ROKHOU CINEMA est un lecteur IPTV et ne fournit aucun flux ni contenu. Vous êtes responsable des droits sur les abonnements et contenus que vous lisez.',
+  'about.legalText': 'ALAA SMART est un lecteur IPTV et ne fournit aucun flux ni contenu. Vous êtes responsable des droits sur les abonnements et contenus que vous lisez.',
   'settings.general': 'Général',
   'settings.engine': 'Moteur de lecture',
   'settings.engineHint': 'Moteur utilisé pour la lecture des chaînes et films',
@@ -659,7 +659,7 @@ const fr: Dict = {
 };
 
 const en: Dict = {
-  'app.name': 'ROKHOU CINEMA',
+  'app.name': 'ALAA SMART',
   'app.tagline': 'Cinema in your home',
   'app.loading': 'Preparing the screen',
   'app.skip': 'Skip',
@@ -866,7 +866,7 @@ const en: Dict = {
   'settings.parentalHint': '4-digit code to lock adult content',
   'settings.exit': 'Exit the app',
   'settings.exitConfirm': 'Confirm exit',
-  'settings.exitHint': 'Close ROKHOU CINEMA?',
+  'settings.exitHint': 'Close ALAA SMART?',
   'settings.quality.auto': 'Auto',
   'settings.quality.4k': '4K',
   'settings.quality.1080': '1080p',
@@ -886,7 +886,7 @@ const en: Dict = {
   'settings.keyboardHint': 'Arrows · Enter · Esc',
 
   'about.title': 'About',
-  'about.subtitle': 'ROKHOU CINEMA — a cinematic IPTV experience',
+  'about.subtitle': 'ALAA SMART — a cinematic IPTV experience',
   'about.version': 'Version',
   'about.build': 'Build',
   'about.devices': 'Supported devices',
@@ -895,7 +895,7 @@ const en: Dict = {
   'about.partial': 'Partial',
   'about.planned': 'Planned',
   'about.description':
-    'ROKHOU CINEMA is a cinematic IPTV interface to manage your subscriptions and watch channels, films and series on a single screen. The app runs on a demo catalogue without a subscription; add your provider via Xtream Codes, M3U, M3U8 or Stalker Portal.',
+    'ALAA SMART is a cinematic IPTV interface to manage your subscriptions and watch channels, films and series on a single screen. The app runs on a demo catalogue without a subscription; add your provider via Xtream Codes, M3U, M3U8 or Stalker Portal.',
   'about.legal': 'The app provides no content. You are responsible for using a licensed subscription.',
   'about.device.androidtv': 'Android TV',
   'about.device.tvbox': 'Android TV Box',
@@ -911,7 +911,7 @@ const en: Dict = {
   'about.test.parental': 'Parental control',
 
   'pair.title': 'Connect the screen',
-  'pair.subtitle': 'Send your subscription to ROKHOU CINEMA',
+  'pair.subtitle': 'Send your subscription to ALAA SMART',
   'pair.code': 'Pairing code',
   'pair.invalid': 'Invalid or expired code',
   'pair.onlySubscription': 'This page can only add a subscription. It cannot change screen settings.',
@@ -943,7 +943,7 @@ const en: Dict = {
   'common.saving': 'Saving…',
   'about.features': 'Features',
   'about.supported': 'Supported',
-  'about.legalText': 'ROKHOU CINEMA is an IPTV player and provides no streams or content. You are responsible for the rights to the subscriptions and content you play.',
+  'about.legalText': 'ALAA SMART is an IPTV player and provides no streams or content. You are responsible for the rights to the subscriptions and content you play.',
   'settings.general': 'General',
   'settings.engine': 'Playback engine',
   'settings.engineHint': 'Engine used to play channels and films',

@@ -94,7 +94,7 @@ export default function PairPage() {
     <div className="flex min-h-screen w-full flex-col bg-background">
       <header className="border-b border-border px-4 py-3">
         <p className="font-heading text-[12px] font-extrabold tracking-[0.2em] text-foreground">
-          ROKHOU CINEMA
+          ALAA SMART
         </p>
         <p className="mt-0.5 text-[10px] text-muted-foreground">Couplage mobile</p>
       </header>

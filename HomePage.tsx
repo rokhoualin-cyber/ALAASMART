@@ -45,7 +45,7 @@ export default function HomePage() {
           <Artwork
             src={homeBackdrops[backdropIndex]}
             alt={hero.title[lang]}
-            label="ROKHOU"
+            label="ALAA"
             hue={hero.hue}
             className="h-full w-full"
             imgClassName="opacity-45 transition-opacity duration-1000"

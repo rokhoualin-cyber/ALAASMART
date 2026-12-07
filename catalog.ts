@@ -233,8 +233,8 @@ export const films: Film[] = [
     },
     director: 'Karim Belhadj',
     cast: ['Yassine Amrani', 'Leïla Haddad', 'Marc Delorme'],
-    poster: posterUrl('rokhou-f1'),
-    backdrop: backdropUrl('rokhou-f1'),
+    poster: posterUrl('alaasmart-f1'),
+    backdrop: backdropUrl('alaasmart-f1'),
     hue: 220,
   },
   {
@@ -251,8 +251,8 @@ export const films: Film[] = [
     },
     director: 'Salma Ould Ali',
     cast: ['Nadia Cherif', 'Omar Ziani', 'Idriss Kane'],
-    poster: posterUrl('rokhou-f2'),
-    backdrop: backdropUrl('rokhou-f2'),
+    poster: posterUrl('alaasmart-f2'),
+    backdrop: backdropUrl('alaasmart-f2'),
     hue: 32,
   },
   {
@@ -269,8 +269,8 @@ export const films: Film[] = [
     },
     director: 'Erik Halvorsen',
     cast: ['Ingrid Solberg', 'Amine Rahal', 'Claire Vasseur'],
-    poster: posterUrl('rokhou-f3'),
-    backdrop: backdropUrl('rokhou-f3'),
+    poster: posterUrl('alaasmart-f3'),
+    backdrop: backdropUrl('alaasmart-f3'),
     hue: 200,
   },
   {
@@ -287,8 +287,8 @@ export const films: Film[] = [
     },
     director: 'Hicham Berrada',
     cast: ['Sami Louati', 'Rania Fekih', 'Tom Becker'],
-    poster: posterUrl('rokhou-f4'),
-    backdrop: backdropUrl('rokhou-f4'),
+    poster: posterUrl('alaasmart-f4'),
+    backdrop: backdropUrl('alaasmart-f4'),
     hue: 26,
   },
   {
@@ -305,8 +305,8 @@ export const films: Film[] = [
     },
     director: 'Mona Fahmy',
     cast: ['Tarek Nabil', 'Hala Mansour', 'Yara Selim'],
-    poster: posterUrl('rokhou-f5'),
-    backdrop: backdropUrl('rokhou-f5'),
+    poster: posterUrl('alaasmart-f5'),
+    backdrop: backdropUrl('alaasmart-f5'),
     hue: 340,
   },
   {
@@ -323,8 +323,8 @@ export const films: Film[] = [
     },
     director: 'Andrei Petrov',
     cast: ['Mila Kovac', 'Rachid Amrani', 'Jonas Weber'],
-    poster: posterUrl('rokhou-f6'),
-    backdrop: backdropUrl('rokhou-f6'),
+    poster: posterUrl('alaasmart-f6'),
+    backdrop: backdropUrl('alaasmart-f6'),
     hue: 210,
   },
   {
@@ -341,8 +341,8 @@ export const films: Film[] = [
     },
     director: 'Lina Marchetti',
     cast: ['Sofia Rinaldi', 'Adam Kessler', 'Nour Benali'],
-    poster: posterUrl('rokhou-f7'),
-    backdrop: backdropUrl('rokhou-f7'),
+    poster: posterUrl('alaasmart-f7'),
+    backdrop: backdropUrl('alaasmart-f7'),
     hue: 265,
   },
   {
@@ -359,8 +359,8 @@ export const films: Film[] = [
     },
     director: 'Béatrice Colin',
     cast: ['Jean Moreau', 'Emma Colin', 'Lucie Fabre'],
-    poster: posterUrl('rokhou-f8'),
-    backdrop: backdropUrl('rokhou-f8'),
+    poster: posterUrl('alaasmart-f8'),
+    backdrop: backdropUrl('alaasmart-f8'),
     hue: 195,
   },
   {
@@ -377,8 +377,8 @@ export const films: Film[] = [
     },
     director: 'Marco Bianchi',
     cast: ['Luca Ferri', 'Sara Conti', 'Karim Aziz'],
-    poster: posterUrl('rokhou-f9'),
-    backdrop: backdropUrl('rokhou-f9'),
+    poster: posterUrl('alaasmart-f9'),
+    backdrop: backdropUrl('alaasmart-f9'),
     hue: 12,
   },
   {
@@ -395,8 +395,8 @@ export const films: Film[] = [
     },
     director: 'Ana Duarte',
     cast: ['Pedro Alves', 'Marta Silva', 'Hugo Reis'],
-    poster: posterUrl('rokhou-f10'),
-    backdrop: backdropUrl('rokhou-f10'),
+    poster: posterUrl('alaasmart-f10'),
+    backdrop: backdropUrl('alaasmart-f10'),
     hue: 170,
   },
   {
@@ -413,8 +413,8 @@ export const films: Film[] = [
     },
     director: 'Yuki Tanaka',
     cast: ['Ren Ito', 'Aya Mori', 'Daniel Cross'],
-    poster: posterUrl('rokhou-f11'),
-    backdrop: backdropUrl('rokhou-f11'),
+    poster: posterUrl('alaasmart-f11'),
+    backdrop: backdropUrl('alaasmart-f11'),
     hue: 285,
   },
   {
@@ -431,8 +431,8 @@ export const films: Film[] = [
     },
     director: 'Nils Andersen',
     cast: ['Freja Lund', 'Omar Haddad', 'Peter Voss'],
-    poster: posterUrl('rokhou-f12'),
-    backdrop: backdropUrl('rokhou-f12'),
+    poster: posterUrl('alaasmart-f12'),
+    backdrop: backdropUrl('alaasmart-f12'),
     hue: 240,
   },
 ];
@@ -451,8 +451,8 @@ export const series: Series[] = [
     },
     creator: 'Houda Mansouri',
     cast: ['Fatima Zahra', 'Brahim Kaci', 'Nadia Toumi'],
-    poster: posterUrl('rokhou-s1'),
-    backdrop: backdropUrl('rokhou-s1'),
+    poster: posterUrl('alaasmart-s1'),
+    backdrop: backdropUrl('alaasmart-s1'),
     hue: 30,
     seasons: [
       season(1, [
@@ -481,8 +481,8 @@ export const series: Series[] = [
     },
     creator: 'Rachid Ben Omar',
     cast: ['Karim Sellami', 'Ines Bouazizi', 'Paul Mercier'],
-    poster: posterUrl('rokhou-s2'),
-    backdrop: backdropUrl('rokhou-s2'),
+    poster: posterUrl('alaasmart-s2'),
+    backdrop: backdropUrl('alaasmart-s2'),
     hue: 215,
     seasons: [
       season(1, [
@@ -510,8 +510,8 @@ export const series: Series[] = [
     },
     creator: 'Clara Mendes',
     cast: ['Ana Ribeiro', 'Tiago Costa', 'Sofia Lopes'],
-    poster: posterUrl('rokhou-s3'),
-    backdrop: backdropUrl('rokhou-s3'),
+    poster: posterUrl('alaasmart-s3'),
+    backdrop: backdropUrl('alaasmart-s3'),
     hue: 190,
     seasons: [
       season(1, [
@@ -534,8 +534,8 @@ export const series: Series[] = [
     },
     creator: 'Youssef El Amrani',
     cast: ['Hind Alaoui', 'Mehdi Fassi', 'Layla Nour'],
-    poster: posterUrl('rokhou-s4'),
-    backdrop: backdropUrl('rokhou-s4'),
+    poster: posterUrl('alaasmart-s4'),
+    backdrop: backdropUrl('alaasmart-s4'),
     hue: 36,
     seasons: [
       season(1, [
@@ -558,8 +558,8 @@ export const series: Series[] = [
     },
     creator: 'Dana Levi',
     cast: ['Noa Bar', 'Eitan Rosen', 'Maya Cohen'],
-    poster: posterUrl('rokhou-s5'),
-    backdrop: backdropUrl('rokhou-s5'),
+    poster: posterUrl('alaasmart-s5'),
+    backdrop: backdropUrl('alaasmart-s5'),
     hue: 275,
     seasons: [
       season(1, [
@@ -583,8 +583,8 @@ export const series: Series[] = [
     },
     creator: 'Ivan Horvat',
     cast: ['Petra Novak', 'Marko Jurić', 'Elena Babić'],
-    poster: posterUrl('rokhou-s6'),
-    backdrop: backdropUrl('rokhou-s6'),
+    poster: posterUrl('alaasmart-s6'),
+    backdrop: backdropUrl('alaasmart-s6'),
     hue: 205,
     seasons: [
       season(1, [
@@ -607,8 +607,8 @@ export const series: Series[] = [
     },
     creator: 'Camille Roux',
     cast: ['Antoine Roux', 'Juliette Blanc', 'Hugo Marchand'],
-    poster: posterUrl('rokhou-s7'),
-    backdrop: backdropUrl('rokhou-s7'),
+    poster: posterUrl('alaasmart-s7'),
+    backdrop: backdropUrl('alaasmart-s7'),
     hue: 350,
     seasons: [
       season(1, [
@@ -631,8 +631,8 @@ export const series: Series[] = [
     },
     creator: 'Selin Aydın',
     cast: ['Emre Kaya', 'Zeynep Demir', 'Can Yılmaz'],
-    poster: posterUrl('rokhou-s8'),
-    backdrop: backdropUrl('rokhou-s8'),
+    poster: posterUrl('alaasmart-s8'),
+    backdrop: backdropUrl('alaasmart-s8'),
     hue: 160,
     seasons: [
       season(1, [
@@ -659,8 +659,8 @@ export const kidsFilms: Film[] = [
     },
     director: 'Studio Nour',
     cast: ['Nour', 'Lumi', 'Kiko'],
-    poster: posterUrl('rokhou-k1'),
-    backdrop: backdropUrl('rokhou-k1'),
+    poster: posterUrl('alaasmart-k1'),
+    backdrop: backdropUrl('alaasmart-k1'),
     hue: 320,
   },
   {
@@ -677,8 +677,8 @@ export const kidsFilms: Film[] = [
     },
     director: 'Studio Lumen',
     cast: ['Milo', 'Tara', 'Bibo', 'Zaza'],
-    poster: posterUrl('rokhou-k2'),
-    backdrop: backdropUrl('rokhou-k2'),
+    poster: posterUrl('alaasmart-k2'),
+    backdrop: backdropUrl('alaasmart-k2'),
     hue: 250,
   },
   {
@@ -695,8 +695,8 @@ export const kidsFilms: Film[] = [
     },
     director: 'Studio Sable',
     cast: ['Doudou', 'Jamal', 'Soleil'],
-    poster: posterUrl('rokhou-k3'),
-    backdrop: backdropUrl('rokhou-k3'),
+    poster: posterUrl('alaasmart-k3'),
+    backdrop: backdropUrl('alaasmart-k3'),
     hue: 40,
   },
   {
@@ -713,8 +713,8 @@ export const kidsFilms: Film[] = [
     },
     director: 'Studio Verde',
     cast: ['Rex', 'Plume', 'Noisette'],
-    poster: posterUrl('rokhou-k4'),
-    backdrop: backdropUrl('rokhou-k4'),
+    poster: posterUrl('alaasmart-k4'),
+    backdrop: backdropUrl('alaasmart-k4'),
     hue: 130,
   },
   {
@@ -731,8 +731,8 @@ export const kidsFilms: Film[] = [
     },
     director: 'Studio Bolt',
     cast: ['Bolt', 'Mina', 'Chip'],
-    poster: posterUrl('rokhou-k5'),
-    backdrop: backdropUrl('rokhou-k5'),
+    poster: posterUrl('alaasmart-k5'),
+    backdrop: backdropUrl('alaasmart-k5'),
     hue: 185,
   },
   {
@@ -749,8 +749,8 @@ export const kidsFilms: Film[] = [
     },
     director: 'Studio Hikayat',
     cast: ['Jaddati', 'Layla', 'Sami'],
-    poster: posterUrl('rokhou-k6'),
-    backdrop: backdropUrl('rokhou-k6'),
+    poster: posterUrl('alaasmart-k6'),
+    backdrop: backdropUrl('alaasmart-k6'),
     hue: 300,
   },
 ];
@@ -815,7 +815,7 @@ export const matches: Match[] = [
 ];
 
 export const platforms: Platform[] = [
-  { id: 'p1', name: 'Rokhou+', hue: 40, initials: 'R+' },
+  { id: 'p1', name: 'ALAA+', hue: 40, initials: 'R+' },
   { id: 'p2', name: 'CinéMax', hue: 0, initials: 'CM' },
   { id: 'p3', name: 'SportLive', hue: 145, initials: 'SL' },
   { id: 'p4', name: 'KidsWorld', hue: 320, initials: 'KW' },
@@ -824,12 +824,12 @@ export const platforms: Platform[] = [
 ];
 
 export const homeBackdrops = [
-  backdropUrl('rokhou-bd1'),
-  backdropUrl('rokhou-bd2'),
-  backdropUrl('rokhou-bd3'),
-  backdropUrl('rokhou-bd4'),
-  backdropUrl('rokhou-bd5'),
-  backdropUrl('rokhou-bd6'),
+  backdropUrl('alaasmart-bd1'),
+  backdropUrl('alaasmart-bd2'),
+  backdropUrl('alaasmart-bd3'),
+  backdropUrl('alaasmart-bd4'),
+  backdropUrl('alaasmart-bd5'),
+  backdropUrl('alaasmart-bd6'),
 ];
 
 export function channelInitials(name: string): string {

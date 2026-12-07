@@ -16,6 +16,16 @@ function json(body: unknown, status = 200) {
   });
 }
 
+function isHttpUrl(value: string | null): boolean {
+  if (!value) return false;
+  try {
+    const parsed = new URL(value);
+    return (parsed.protocol === 'http:' || parsed.protocol === 'https:') && Boolean(parsed.hostname);
+  } catch {
+    return false;
+  }
+}
+
 function clean(value: unknown, max = 500): string | null {
   if (typeof value !== 'string') return null;
   const trimmed = value.trim();
@@ -26,6 +36,9 @@ function clean(value: unknown, max = 500): string | null {
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
+
+  const contentLength = Number(req.headers.get('content-length') ?? '0');
+  if (contentLength > 8192) return json({ error: 'body_too_large' }, 413);
 
   let body: Record<string, unknown>;
   try {
@@ -54,13 +67,16 @@ Deno.serve(async (req) => {
     mac_address: clean(raw.mac_address, 40),
   };
 
-  if (type === 'xtream' && (!payload.server_url || !payload.username || !payload.password)) {
+  if (type === 'xtream' && (!isHttpUrl(payload.server_url) || !payload.username || !payload.password)) {
     return json({ error: 'incomplete_xtream' }, 400);
   }
-  if ((type === 'm3u' || type === 'm3u8') && !payload.m3u_url) {
+  if ((type === 'm3u' || type === 'm3u8') && !isHttpUrl(payload.m3u_url)) {
     return json({ error: 'incomplete_url' }, 400);
   }
-  if (type === 'stalker' && (!payload.server_url || !payload.mac_address)) {
+  if (
+    type === 'stalker' &&
+    (!isHttpUrl(payload.server_url) || !/^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$/.test(payload.mac_address ?? ''))
+  ) {
     return json({ error: 'incomplete_stalker' }, 400);
   }
 
@@ -83,13 +99,16 @@ Deno.serve(async (req) => {
     return json({ error: 'expired' }, 410);
   }
 
-  const { error: updateError } = await admin
+  const { data: updated, error: updateError } = await admin
     .from('pairing_sessions')
     .update({ status: 'received', payload })
     .eq('id', session.id)
-    .eq('status', 'waiting');
+    .eq('status', 'waiting')
+    .select('id')
+    .maybeSingle();
 
   if (updateError) return json({ error: 'submit_failed' }, 500);
+  if (!updated) return json({ error: 'already_used' }, 409);
 
   return json({ ok: true });
 });

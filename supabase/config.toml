@@ -1,0 +1,7 @@
+project_id = "itfsaxkyoyongbkvikjs"
+
+[functions.device-auth]
+verify_jwt = true
+
+[functions.pair-submit]
+verify_jwt = true

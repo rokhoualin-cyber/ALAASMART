@@ -85,7 +85,7 @@ export default function KidsPage() {
                   id: channel.id,
                   title: channel.name,
                   subtitle: `${channel.quality} · #${channel.number}`,
-                  artwork: `https://picsum.photos/seed/rokhou-ch-${channel.id}/1600/900`,
+                  artwork: `https://picsum.photos/seed/alaasmart-ch-${channel.id}/1600/900`,
                   hue: channel.hue,
                   live: true,
                 })
@@ -136,7 +136,7 @@ export default function KidsPage() {
                       id: channel.id,
                       title: channel.name,
                       subtitle: `${channel.quality} · #${channel.number}`,
-                      artwork: `https://picsum.photos/seed/rokhou-ch-${channel.id}/1600/900`,
+                      artwork: `https://picsum.photos/seed/alaasmart-ch-${channel.id}/1600/900`,
                       hue: channel.hue,
                       live: true,
                     })

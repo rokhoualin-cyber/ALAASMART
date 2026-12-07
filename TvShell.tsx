@@ -83,14 +83,14 @@ function Brand() {
         className="flex h-9 w-9 items-center justify-center rounded-md border border-primary/40 font-heading text-[13px] font-extrabold tracking-tight text-primary"
         aria-hidden="true"
       >
-        RC
+        AS
       </span>
       <span className="min-w-0">
         <span className="block truncate font-heading text-[13px] font-extrabold tracking-[0.14em] text-foreground">
-          ROKHOU
+          ALAA
         </span>
         <span className="block truncate text-[9px] uppercase tracking-[0.3em] text-muted-foreground">
-          Cinema
+          Smart
         </span>
       </span>
     </div>
@@ -165,7 +165,7 @@ export function TvShell({ children }: { children: ReactNode }) {
 
           <div className="min-w-0 flex-1">
             <p className="truncate font-heading text-[13px] font-bold tracking-[0.16em] text-foreground md:text-sm">
-              ROKHOU CINEMA
+              ALAA SMART
             </p>
             <p className="truncate text-[10px] text-muted-foreground">{date}</p>
           </div>

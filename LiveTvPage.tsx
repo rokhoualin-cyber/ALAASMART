@@ -48,6 +48,15 @@ export default function LiveTvPage() {
     return channels.filter((channel) => !channel.bouquetIds.some((id) => adultBouquetIds.has(id)));
   }, [adultBouquetIds, parentalUnlocked, settings.parental_locked]);
 
+  useEffect(() => {
+    if (!settings.parental_locked || parentalUnlocked) return;
+    if (adultBouquetIds.has(bouquet)) setBouquet('all');
+    if (playing) {
+      const activeChannel = channels.find((channel) => channel.id === playing.id);
+      if (activeChannel?.bouquetIds.some((id) => adultBouquetIds.has(id))) setPlaying(null);
+    }
+  }, [adultBouquetIds, bouquet, parentalUnlocked, playing, settings.parental_locked]);
+
   const filtered = useMemo(() => {
     const term = query.trim().toLowerCase();
     return visibleChannels.filter((channel) => {
@@ -196,7 +205,7 @@ export default function LiveTvPage() {
           >
             {t('live.allBouquets')}
           </button>
-          {bouquets.map((item) => (
+          {bouquets.filter((item) => !settings.parental_locked || parentalUnlocked || !item.adult).map((item) => (
             <button
               key={item.id}
               type="button"
