@@ -5,3 +5,5 @@ This branch contains isolated build and Android packaging fixes. The original `m
 Android SDK package list is passed as separate lines to sdkmanager.
 
 CI now uses the current Android SDK setup action and installs API 35 build tools separately.
+
+The original dependency versions from the uploaded project are retained; only scripts and project name were corrected.
