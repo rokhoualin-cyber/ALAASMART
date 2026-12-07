@@ -1,0 +1,300 @@
+/* stylelint-disable */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ROKHOU CINEMA — Cinéma nocturne
+   Base #08090D / carte #101218 / or projecteur #E8B44A / rideau #B93A3A
+   Surfaces mates, filets de 1px, halo doré localisé. Aucune ombre portée. */
+
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --radius: 0.375rem;
+
+    --background: 228 24% 4%;
+    --foreground: 40 20% 94%;
+
+    --card: 228 16% 7%;
+    --card-foreground: 40 20% 94%;
+    --popover: 228 18% 8%;
+    --popover-foreground: 40 20% 94%;
+
+    /* Or projecteur */
+    --primary: 40 78% 60%;
+    --primary-foreground: 228 30% 5%;
+
+    --secondary: 228 14% 11%;
+    --secondary-foreground: 40 20% 94%;
+
+    --muted: 228 12% 13%;
+    --muted-foreground: 40 8% 62%;
+
+    /* Rideau de velours */
+    --accent: 0 52% 47%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 48%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 228 12% 16%;
+    --input: 228 12% 20%;
+    --ring: 40 78% 60%;
+
+    --chart-1: 40 78% 60%;
+    --chart-2: 0 52% 55%;
+    --chart-3: 174 45% 48%;
+    --chart-4: 40 8% 62%;
+    --chart-5: 262 40% 62%;
+
+    --sidebar-background: 228 26% 3%;
+    --sidebar-foreground: 40 20% 94%;
+    --sidebar-primary: 40 78% 60%;
+    --sidebar-primary-foreground: 228 30% 5%;
+    --sidebar-accent: 228 14% 10%;
+    --sidebar-accent-foreground: 40 20% 94%;
+    --sidebar-border: 228 12% 13%;
+    --sidebar-ring: 40 78% 60%;
+  }
+
+  .dark {
+    --radius: 0.375rem;
+    --background: 228 24% 4%;
+    --foreground: 40 20% 94%;
+    --card: 228 16% 7%;
+    --card-foreground: 40 20% 94%;
+    --popover: 228 18% 8%;
+    --popover-foreground: 40 20% 94%;
+    --primary: 40 78% 60%;
+    --primary-foreground: 228 30% 5%;
+    --secondary: 228 14% 11%;
+    --secondary-foreground: 40 20% 94%;
+    --muted: 228 12% 13%;
+    --muted-foreground: 40 8% 62%;
+    --accent: 0 52% 47%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 228 12% 16%;
+    --input: 228 12% 20%;
+    --ring: 40 78% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  html {
+    @apply bg-background;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'IBM Plex Sans Arabic', 'Tajawal', ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: 0;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Tajawal', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  /* Aucun contour bleu système : le focus est géré par le halo doré */
+  :focus {
+    outline: none;
+  }
+}
+
+@layer components {
+  /* Signature : halo de projecteur derrière l'élément focalisé */
+  .cine-glow {
+    position: relative;
+  }
+  .cine-glow::before {
+    content: '';
+    position: absolute;
+    inset: -18%;
+    background: radial-gradient(
+      ellipse at center,
+      hsl(var(--primary) / 0.16) 0%,
+      hsl(var(--primary) / 0.05) 42%,
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 220ms ease-out;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .cine-glow:focus-visible::before,
+  .cine-glow:focus::before,
+  .cine-glow[data-active='true']::before {
+    opacity: 1;
+  }
+
+  /* Filet doré supérieur de la carte active */
+  .cine-edge {
+    position: relative;
+  }
+  .cine-edge::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--primary) / 0.9) 22%,
+      hsl(var(--primary) / 0.9) 78%,
+      transparent
+    );
+    opacity: 0;
+    transition: opacity 200ms ease-out;
+    pointer-events: none;
+  }
+  .cine-edge:focus-visible::after,
+  .cine-edge:focus::after,
+  .cine-edge[data-active='true']::after {
+    opacity: 1;
+  }
+
+  /* Voile noir montant : les titres reposent dans l'obscurité */
+  .cine-scrim {
+    background: linear-gradient(
+      to top,
+      hsl(var(--background)) 0%,
+      hsl(var(--background) / 0.86) 26%,
+      hsl(var(--background) / 0.35) 58%,
+      transparent 100%
+    );
+  }
+
+  .cine-scrim-soft {
+    background: linear-gradient(
+      to top,
+      hsl(var(--background) / 0.92) 0%,
+      hsl(var(--background) / 0.45) 45%,
+      transparent 100%
+    );
+  }
+
+  /* Grain de pellicule */
+  .cine-grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Rail horizontal sans barre de défilement visible */
+  .cine-rail {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    padding-bottom: 0.25rem;
+  }
+  .cine-rail::-webkit-scrollbar {
+    display: none;
+  }
+  .cine-rail > * {
+    scroll-snap-align: start;
+    flex: 0 0 auto;
+  }
+
+  /* Bouton de contrôle du lecteur */
+  .cine-control {
+    @apply inline-flex items-center justify-center rounded-full border border-white/15 bg-black/45 text-white backdrop-blur-sm;
+    transition: background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out;
+  }
+  .cine-control:hover,
+  .cine-control:focus-visible {
+    border-color: hsl(var(--primary));
+    color: hsl(var(--primary));
+  }
+
+  /* Entrée : fondu + montée de 12px, ease-out, sans rebond */
+  .cine-enter {
+    animation: cine-enter 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes cine-enter {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .cine-fade {
+    animation: cine-fade 320ms ease-out both;
+  }
+
+  @keyframes cine-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Balayage du projecteur sur le splash */
+  @keyframes cine-sweep {
+    0% { transform: translateX(-120%) rotate(8deg); opacity: 0; }
+    35% { opacity: 0.5; }
+    100% { transform: translateX(120%) rotate(8deg); opacity: 0; }
+  }
+
+  .cine-sweep {
+    animation: cine-sweep 3.6s ease-in-out infinite;
+  }
+
+  /* Égaliseur « direct » */
+  @keyframes cine-eq {
+    0%, 100% { transform: scaleY(0.28); }
+    50% { transform: scaleY(1); }
+  }
+
+  .cine-eq-bar {
+    transform-origin: bottom;
+    animation: cine-eq 1.1s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cine-enter,
+    .cine-fade,
+    .cine-sweep,
+    .cine-eq-bar { animation: none; }
+    .cine-glow::before,
+    .cine-edge::after { transition: none; }
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .font-heading {
+    font-family: 'Tajawal', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+  }
+}
