@@ -54,7 +54,7 @@ export default function SplashPage() {
         </div>
 
         <h1 className="font-heading text-3xl font-extrabold tracking-[0.22em] text-foreground md:text-5xl">
-          ALAA
+          ISLAM
         </h1>
         <p className="mt-2 font-heading text-[11px] uppercase tracking-[0.55em] text-primary md:text-sm">
           SMART
