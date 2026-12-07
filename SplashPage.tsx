@@ -50,7 +50,7 @@ export default function SplashPage() {
 
       <div className="relative flex flex-col items-center text-center">
         <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-lg border border-primary/40">
-          <span className="font-heading text-2xl font-extrabold tracking-tight text-primary">AS</span>
+          <span className="font-heading text-2xl font-extrabold tracking-tight text-primary">IS</span>
         </div>
 
         <h1 className="font-heading text-3xl font-extrabold tracking-[0.22em] text-foreground md:text-5xl">
