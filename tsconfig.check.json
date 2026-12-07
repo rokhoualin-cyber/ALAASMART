@@ -1,6 +1,16 @@
 {
-  "include": ["./src"],
-  "exclude": ["./src/**/*.test.ts", "./src/**/*.spec.ts", "./src/components/ui", "./src/__tests__"],
+  "include": ["./*.ts", "./*.tsx", "./*.d.ts"],
+  "exclude": [
+    "node_modules",
+    "android",
+    "dist",
+    "index.ts",
+    "index (1).ts",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "setup.ts",
+    "setup.browser.ts"
+  ],
   "compilerOptions": {
     "jsx": "react-jsx",
     "moduleResolution": "bundler",
@@ -11,8 +21,23 @@
     "skipLibCheck": true,
     "strictNullChecks": true,
     "noEmit": true,
+    "esModuleInterop": true,
     "paths": {
-      "@/*": ["./src/*"]
-    }
+      "@/components/tv/*": ["./*.tsx"],
+      "@/components/ui/*": ["./*.tsx", "./*.ts"],
+      "@/components/common/*": ["./*.tsx"],
+      "@/components/layouts/*": ["./*.tsx"],
+      "@/components/*": ["./*.tsx", "./*.ts"],
+      "@/contexts/*": ["./*.tsx"],
+      "@/pages/*": ["./*.tsx"],
+      "@/data/*": ["./*.ts"],
+      "@/services/*": ["./*.ts"],
+      "@/db/*": ["./*.ts"],
+      "@/lib/*": ["./*.ts"],
+      "@/types/*": ["./*.ts"],
+      "@/hooks/*": ["./*.ts"],
+      "@/*": ["./*.tsx", "./*.ts", "./*.css"]
+    },
+    "typeRoots": ["./node_modules/@types", "./node_modules"]
   }
 }

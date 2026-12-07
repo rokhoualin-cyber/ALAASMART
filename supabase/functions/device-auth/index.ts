@@ -1,3 +1,4 @@
+/// <reference lib="deno.ns" />
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const corsHeaders = {
@@ -19,6 +20,9 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
 
+  const contentLength = Number(req.headers.get('content-length') ?? '0');
+  if (contentLength > 2048) return json({ error: 'body_too_large' }, 413);
+
   let credentialId = '';
   try {
     const body = await req.json();
@@ -36,12 +40,13 @@ Deno.serve(async (req) => {
 
   const email = `anon_${credentialId}@miaoda.com`;
 
-  const { data: mapped } = await admin
+  const { data: mapped, error: mapReadError } = await admin
     .from('anon_credential_map')
     .select('auth_uid')
     .eq('credential_id', credentialId)
     .maybeSingle();
 
+  if (mapReadError) return json({ error: 'credential_lookup_failed' }, 500);
   let uid: string | null = mapped?.auth_uid ?? null;
 
   if (!uid) {
@@ -66,9 +71,21 @@ Deno.serve(async (req) => {
       uid = created.user.id;
     }
 
-    await admin
+    const { error: mapInsertError } = await admin
       .from('anon_credential_map')
       .insert({ credential_id: credentialId, auth_uid: uid });
+
+    if (mapInsertError) {
+      const { data: concurrentMap, error: concurrentReadError } = await admin
+        .from('anon_credential_map')
+        .select('auth_uid')
+        .eq('credential_id', credentialId)
+        .maybeSingle();
+      if (concurrentReadError || !concurrentMap?.auth_uid) {
+        return json({ error: 'credential_map_failed' }, 500);
+      }
+      uid = concurrentMap.auth_uid;
+    }
   }
 
   const { data: link, error: linkError } = await admin.auth.admin.generateLink({

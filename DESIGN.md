@@ -1,4 +1,4 @@
-# ROKHOU CINEMA — Design System
+# ALAA SMART — Design System
 
 ## Vibe
 - Cinéma nocturne : salle obscure, projecteur à arc, rideau de velours. Surfaces noires mates, lumière dorée rasante, affiches en grand format.

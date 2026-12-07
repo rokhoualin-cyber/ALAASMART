@@ -64,7 +64,9 @@ export function PlayerOverlay({
   const [controlsVisible, setControlsVisible] = useState(true);
   const hideTimer = useRef<number | null>(null);
   const progressRef = useRef(onProgress);
+  const positionRef = useRef(position);
   progressRef.current = onProgress;
+  positionRef.current = position;
 
   useEffect(() => {
     setPosition(track.startAtSeconds ?? 0);
@@ -88,12 +90,12 @@ export function PlayerOverlay({
   }, [playing, track.live, duration]);
 
   useEffect(() => {
-    if (!onProgress) return;
+    if (!progressRef.current || track.live || duration <= 0) return;
     const interval = window.setInterval(() => {
-      progressRef.current?.(position, duration || position);
-    }, 5000);
+      progressRef.current?.(positionRef.current, duration);
+    }, 15000);
     return () => window.clearInterval(interval);
-  }, [position, duration, onProgress]);
+  }, [duration, track.live]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {

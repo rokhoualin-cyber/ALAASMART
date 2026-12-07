@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import QRCode from 'qrcode';
 import {
@@ -43,6 +43,15 @@ const TYPES: { id: SubscriptionType; label: string; icon: typeof Server; hint: s
   { id: 'm3u8', label: 'M3U8', icon: Radio, hint: 'subs.hintM3u8' },
   { id: 'stalker', label: 'Stalker Portal', icon: CreditCard, hint: 'subs.hintStalker' },
 ];
+
+function isHttpUrl(value: string): boolean {
+  try {
+    const parsed = new URL(value);
+    return (parsed.protocol === 'http:' || parsed.protocol === 'https:') && Boolean(parsed.hostname);
+  } catch {
+    return false;
+  }
+}
 
 interface FormState {
   name: string;
@@ -91,7 +100,9 @@ export default function SubscriptionsPage() {
   const [pairCode, setPairCode] = useState('');
   const [pairQr, setPairQr] = useState('');
   const [pairError, setPairError] = useState('');
-  const [pairStatus, setPairStatus] = useState<'waiting' | 'received'>('waiting');
+  const [pairStatus, setPairStatus] = useState<'waiting' | 'received' | 'expired'>('waiting');
+  const [pairExpiresAt, setPairExpiresAt] = useState<number | null>(null);
+  const pairPollInFlight = useRef(false);
 
   const openCreate = () => {
     setEditing(null);
@@ -120,14 +131,14 @@ export default function SubscriptionsPage() {
   const validate = (): string => {
     if (!form.name.trim()) return t('subs.errName');
     if (form.type === 'xtream') {
-      if (!form.server_url.trim()) return t('subs.errServer');
+      if (!isHttpUrl(form.server_url.trim())) return t('subs.errServer');
       if (!form.username.trim() || !form.password.trim()) return t('subs.errCredentials');
     }
     if (form.type === 'm3u' || form.type === 'm3u8') {
-      if (!/^https?:\/\/.+/i.test(form.m3u_url.trim())) return t('subs.errUrl');
+      if (!isHttpUrl(form.m3u_url.trim())) return t('subs.errUrl');
     }
     if (form.type === 'stalker') {
-      if (!form.server_url.trim()) return t('subs.errServer');
+      if (!isHttpUrl(form.server_url.trim())) return t('subs.errServer');
       if (!/^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$/.test(form.mac_address.trim()))
         return t('subs.errMac');
     }
@@ -172,12 +183,20 @@ export default function SubscriptionsPage() {
     setPairOpen(true);
     setPairError('');
     setPairQr('');
+    setPairCode('');
     setPairStatus('waiting');
-    const code = String(Math.floor(100000 + Math.random() * 900000));
+    setPairExpiresAt(null);
+    const random = new Uint32Array(1);
+    crypto.getRandomValues(random);
+    const code = String(10000000 + (random[0] % 90000000));
     try {
-      await createPairingSession(code);
+      const session = await createPairingSession(code);
+      const expiry = Date.parse(session.expires_at);
+      setPairExpiresAt(Number.isFinite(expiry) ? expiry : null);
       setPairCode(code);
-      const url = `${window.location.origin}/pair/${code}`;
+      const supabaseUrl = String(import.meta.env.VITE_SUPABASE_URL ?? '').replace(/\/+$/, '');
+      if (!supabaseUrl) throw new Error(t('subs.qrUnavailable'));
+      const url = `${supabaseUrl}/functions/v1/pair-submit?code=${code}`;
       const dataUrl = await QRCode.toDataURL(url, {
         width: 320,
         margin: 1,
@@ -209,12 +228,19 @@ export default function SubscriptionsPage() {
     if (!pairOpen) {
       setPairCode('');
       setPairQr('');
+      setPairExpiresAt(null);
     }
   }, [pairOpen]);
 
   useEffect(() => {
-    if (!pairOpen || !pairCode || pairStatus === 'received') return;
+    if (!pairOpen || !pairCode || pairStatus !== 'waiting') return;
     const id = window.setInterval(() => {
+      if (pairExpiresAt !== null && Date.now() >= pairExpiresAt) {
+        setPairStatus('expired');
+        return;
+      }
+      if (pairPollInFlight.current) return;
+      pairPollInFlight.current = true;
       void (async () => {
         try {
           const session = await fetchPairingSession(pairCode);
@@ -225,11 +251,13 @@ export default function SubscriptionsPage() {
           }
         } catch {
           /* le téléviseur réessaiera au prochain cycle */
+        } finally {
+          pairPollInFlight.current = false;
         }
       })();
     }, 3000);
     return () => window.clearInterval(id);
-  }, [pairOpen, pairCode, pairStatus, refreshSubscriptions]);
+  }, [pairOpen, pairCode, pairStatus, pairExpiresAt, refreshSubscriptions]);
 
   return (
     <div className="px-4 py-5 md:px-8">
@@ -555,7 +583,12 @@ export default function SubscriptionsPage() {
           </DialogHeader>
 
           <div className="flex flex-col items-center gap-3">
-            {pairQr ? (
+            {pairStatus === 'expired' ? (
+              <div className="flex h-48 w-48 flex-col items-center justify-center gap-3 rounded-sm border border-border bg-secondary p-4 text-center">
+                <p className="text-xs text-muted-foreground">{t('subs.qrExpired')}</p>
+                <Button size="sm" onClick={() => void startPairing()}>{t('subs.qrNew')}</Button>
+              </div>
+            ) : pairQr ? (
               <img
                 src={pairQr}
                 alt={t('subs.pairTitle')}
@@ -567,7 +600,7 @@ export default function SubscriptionsPage() {
               </div>
             )}
 
-            {pairCode ? (
+            {pairCode && pairStatus !== 'expired' ? (
               <>
                 <p className="font-heading text-2xl font-extrabold tracking-[0.3em] text-primary">
                   {pairCode}

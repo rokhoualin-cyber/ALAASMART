@@ -1,4 +1,4 @@
--- ROKHOU CINEMA — schéma initial
+-- ALAA SMART — schéma initial
 
 CREATE TYPE public.user_role AS ENUM ('user', 'admin');
 CREATE TYPE public.subscription_type AS ENUM ('xtream', 'm3u', 'm3u8', 'stalker');

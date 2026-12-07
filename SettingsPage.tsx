@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { LogOut, MonitorPlay, ShieldCheck, SlidersHorizontal, Volume2 } from 'lucide-react';
 import { useApp } from '@/contexts/AppContext';
@@ -71,6 +71,10 @@ export default function SettingsPage() {
   const [pinDraft, setPinDraft] = useState(settings.parental_pin);
   const [pinSaved, setPinSaved] = useState(false);
   const [exitOpen, setExitOpen] = useState(false);
+
+  useEffect(() => {
+    setPinDraft(settings.parental_pin);
+  }, [settings.parental_pin]);
 
   const savePin = async () => {
     if (!/^\d{4}$/.test(pinDraft)) return;

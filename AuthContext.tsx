@@ -4,7 +4,7 @@ import type { User } from '@supabase/supabase-js';
 import type { Profile } from '@/types/types';
 import { toast } from 'sonner';
 
-const CREDENTIAL_KEY = 'anon_credential_id';
+const CREDENTIAL_KEY = 'alaasmart_anon_credential_id';
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function readCredentialId(): string {

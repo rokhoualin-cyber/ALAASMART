@@ -6,7 +6,9 @@
   },
   "files": {
     "includes": [
-      "src/**/*.{js,jsx,ts,tsx,css,scss}",
+      "**/*.{js,jsx,ts,tsx,css,scss}",
+      "!index.ts",
+      "!index (1).ts",
       "tailwind.config.js"
     ]
   },
