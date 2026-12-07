@@ -6,7 +6,7 @@ const corsHeaders = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
 
-const CODE_RE = /^[A-Z0-9]{6}$/;
+const CODE_RE = /^\d{6}$/;
 const TYPES = ['xtream', 'm3u', 'm3u8', 'stalker'];
 
 function json(body: unknown, status = 200) {
@@ -86,29 +86,18 @@ Deno.serve(async (req) => {
     { auth: { persistSession: false } },
   );
 
-  const { data: session, error: readError } = await admin
-    .from('pairing_sessions')
-    .select('id, status, expires_at')
-    .eq('code', code)
-    .maybeSingle();
+  const { data, error } = await admin.rpc('submit_pairing_subscription', {
+    p_code: code,
+    p_subscription: payload,
+  });
 
-  if (readError) return json({ error: 'lookup_failed' }, 500);
-  if (!session) return json({ error: 'not_found' }, 404);
-  if (session.status !== 'waiting') return json({ error: 'already_used' }, 409);
-  if (new Date(session.expires_at).getTime() < Date.now()) {
-    return json({ error: 'expired' }, 410);
+  if (error) return json({ error: 'submit_failed' }, 500);
+  const result = data as { ok?: boolean; error?: string } | null;
+  if (!result?.ok) {
+    const reason = result?.error ?? 'submit_failed';
+    const status = reason === 'not_found' ? 404 : reason === 'expired' ? 410 : reason === 'already_used' ? 409 : 400;
+    return json({ error: reason }, status);
   }
-
-  const { data: updated, error: updateError } = await admin
-    .from('pairing_sessions')
-    .update({ status: 'received', payload })
-    .eq('id', session.id)
-    .eq('status', 'waiting')
-    .select('id')
-    .maybeSingle();
-
-  if (updateError) return json({ error: 'submit_failed' }, 500);
-  if (!updated) return json({ error: 'already_used' }, 409);
 
   return json({ ok: true });
 });
