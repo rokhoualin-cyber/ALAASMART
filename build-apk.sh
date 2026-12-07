@@ -17,9 +17,15 @@ if [ -z "${ANDROID_HOME:-}" ] && [ -z "${ANDROID_SDK_ROOT:-}" ]; then
   exit 1
 fi
 
-npm install --legacy-peer-deps
-npm install --no-save --legacy-peer-deps @capacitor/cli@^7 @capacitor/core@^7 @capacitor/android@^7
-npm run build:web
+if command -v pnpm >/dev/null 2>&1 && [ -f "pnpm-lock.yaml" ]; then
+  pnpm install
+  pnpm add -D @capacitor/cli@^7 @capacitor/core@^7 @capacitor/android@^7
+  pnpm build:web
+else
+  npm install --legacy-peer-deps
+  npm install --no-save --legacy-peer-deps @capacitor/cli@^7 @capacitor/core@^7 @capacitor/android@^7
+  npm run build:web
+fi
 
 if [ ! -d "android" ]; then
   npx cap add android
