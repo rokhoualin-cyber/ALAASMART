@@ -20,9 +20,21 @@
     "strictNullChecks": true,
     "noEmit": true,
     "esModuleInterop": true,
-    "baseUrl": ".",
     "paths": {
-      "@/*": ["./*"]
+      "@/components/tv/*": ["./*.tsx"],
+      "@/components/ui/*": ["./*.tsx", "./*.ts"],
+      "@/components/common/*": ["./*.tsx"],
+      "@/components/layouts/*": ["./*.tsx"],
+      "@/components/*": ["./*.tsx", "./*.ts"],
+      "@/contexts/*": ["./*.tsx"],
+      "@/pages/*": ["./*.tsx"],
+      "@/data/*": ["./*.ts"],
+      "@/services/*": ["./*.ts"],
+      "@/db/*": ["./*.ts"],
+      "@/lib/*": ["./*.ts"],
+      "@/types/*": ["./*.ts"],
+      "@/hooks/*": ["./*.ts"],
+      "@/*": ["./*.tsx", "./*.ts", "./*.css"]
     },
     "typeRoots": ["./node_modules/@types", "./node_modules"]
   }

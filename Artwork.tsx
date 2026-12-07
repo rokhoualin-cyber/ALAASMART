@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { channelInitials } from '@/data/catalog';
 
@@ -15,6 +15,10 @@ interface ArtworkProps {
 /** Affiche avec repli typographique déterministe si l'image ne charge pas. */
 export function Artwork({ src, alt, label, hue = 40, className, imgClassName, children }: ArtworkProps) {
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
 
   return (
     <div className={cn('relative overflow-hidden bg-secondary', className)}>

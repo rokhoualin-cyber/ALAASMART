@@ -280,9 +280,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
           poster: payload.poster ?? null,
           season: payload.season ?? null,
           episode: payload.episode ?? null,
-          position_seconds: payload.position_seconds,
-          duration_seconds: payload.duration_seconds,
-          created_at: existing?.created_at ?? now,
+          position_seconds: payload.position_seconds ?? 0,
+          duration_seconds: payload.duration_seconds ?? 0,
           updated_at: now,
         };
         return [next, ...previous.filter((item) => !matches(item))].slice(0, 50);
