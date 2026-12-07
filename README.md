@@ -1,6 +1,6 @@
-# ALAA SMART
+# ISLAM SMART
 
-Application IPTV indépendante, configurée avec son propre identifiant Android : `com.alaasmart.app`.
+Application IPTV indépendante, configurée avec son propre identifiant Android : `com.islamsmart.app`.
 
 ## Développement
 
@@ -18,7 +18,7 @@ pnpm run build:web
 pnpm run apk
 ```
 
-Le workflow GitHub Actions **ALAASMART Android APK** exécute les contrôles TypeScript, Biome, Tailwind et le build web avant de générer l'APK Android debug. L'APK est publié comme artefact du workflow.
+Le workflow GitHub Actions **ISLAM SMART Android APK** exécute les contrôles TypeScript, Biome, Tailwind et le build web avant de générer l'APK Android debug. L'APK est publié comme artefact du workflow.
 
 ## Backend Supabase
 
