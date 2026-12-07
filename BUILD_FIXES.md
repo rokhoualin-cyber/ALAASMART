@@ -11,3 +11,5 @@ The original dependency versions from the uploaded project are retained; only sc
 CI and local APK builds now prefer the checked-in pnpm lockfile.
 
 The Vite resolver now handles flattened internal alias paths such as components, contexts, pages, and services.
+
+CI install is allowed to refresh the existing pnpm lockfile because the original flattened upload had a stale importer.
