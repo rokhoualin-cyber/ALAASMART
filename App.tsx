@@ -15,7 +15,7 @@ import { TvShell } from '@/components/layouts/TvShell';
 
 import { routes } from './routes';
 
-const SPLASH_FLAG = 'alaasmart_splash_seen';
+const SPLASH_FLAG = 'islamsmart_splash_seen';
 
 function SplashGate() {
   const navigate = useNavigate();
