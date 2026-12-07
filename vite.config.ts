@@ -23,7 +23,7 @@ function flattenedImportResolver(): Plugin {
     name: "alaasmart-flattened-import-resolver",
     enforce: "pre",
     resolveId(source, importer) {
-      if (importer && !importer.startsWith(projectRoot)) return null;
+      if (importer && (!importer.startsWith(projectRoot) || importer.includes(`${path.sep}node_modules${path.sep}`))) return null;
 
       let requested: string | null = null;
       if (source.startsWith("@/")) {
