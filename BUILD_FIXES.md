@@ -15,3 +15,5 @@ The Vite resolver now handles flattened internal alias paths such as components,
 CI install is allowed to refresh the existing pnpm lockfile because the original flattened upload had a stale importer.
 
 The Supabase JS client was upgraded to a compatible current v2 release after the old bundle exposed missing re-export errors.
+
+The Vite 8/Rolldown build hit missing-export errors in Supabase's re-exported types; the repair branch now uses Vite 7 with its compatible React plugin.
