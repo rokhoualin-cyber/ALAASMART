@@ -87,7 +87,7 @@ function Brand() {
       </span>
       <span className="min-w-0">
         <span className="block truncate font-heading text-[13px] font-extrabold tracking-[0.14em] text-foreground">
-          ALAA
+          ISLAM
         </span>
         <span className="block truncate text-[9px] uppercase tracking-[0.3em] text-muted-foreground">
           Smart
@@ -165,7 +165,7 @@ export function TvShell({ children }: { children: ReactNode }) {
 
           <div className="min-w-0 flex-1">
             <p className="truncate font-heading text-[13px] font-bold tracking-[0.16em] text-foreground md:text-sm">
-              ALAA SMART
+              ISLAM SMART
             </p>
             <p className="truncate text-[10px] text-muted-foreground">{date}</p>
           </div>
