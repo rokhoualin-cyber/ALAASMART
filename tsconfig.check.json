@@ -4,6 +4,8 @@
     "node_modules",
     "android",
     "dist",
+    "index.ts",
+    "index (1).ts",
     "vite.config.ts",
     "vitest.config.ts",
     "setup.ts",

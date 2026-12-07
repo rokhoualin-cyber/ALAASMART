@@ -19,12 +19,24 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
-    "baseUrl": ".",
     "paths": {
-      "@/*": ["./*"]
+      "@/components/tv/*": ["./*.tsx"],
+      "@/components/ui/*": ["./*.tsx", "./*.ts"],
+      "@/components/common/*": ["./*.tsx"],
+      "@/components/layouts/*": ["./*.tsx"],
+      "@/components/*": ["./*.tsx", "./*.ts"],
+      "@/contexts/*": ["./*.tsx"],
+      "@/pages/*": ["./*.tsx"],
+      "@/data/*": ["./*.ts"],
+      "@/services/*": ["./*.ts"],
+      "@/db/*": ["./*.ts"],
+      "@/lib/*": ["./*.ts"],
+      "@/types/*": ["./*.ts"],
+      "@/hooks/*": ["./*.ts"],
+      "@/*": ["./*.tsx", "./*.ts", "./*.css"]
     },
     "typeRoots": ["./node_modules/@types", "./node_modules"]
   },
   "include": ["./**/*.ts", "./**/*.tsx", "./**/*.d.ts"],
-  "exclude": ["node_modules", "dist", "android"]
+  "exclude": ["node_modules", "dist", "android", "index.ts", "index (1).ts", "vite.config.ts", "vitest.config.ts", "setup.ts", "setup.browser.ts"]
 }

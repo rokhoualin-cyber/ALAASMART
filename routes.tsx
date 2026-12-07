@@ -1,15 +1,15 @@
 import type { ReactNode } from 'react';
-import SplashPage from './pages/SplashPage';
-import HomePage from './pages/HomePage';
-import LiveTvPage from './pages/LiveTvPage';
-import FilmsPage from './pages/FilmsPage';
-import SeriesPage from './pages/SeriesPage';
-import SportPage from './pages/SportPage';
-import KidsPage from './pages/KidsPage';
-import SubscriptionsPage from './pages/SubscriptionsPage';
-import SettingsPage from './pages/SettingsPage';
-import AboutPage from './pages/AboutPage';
-import PairPage from './pages/PairPage';
+import SplashPage from './SplashPage';
+import HomePage from './HomePage';
+import LiveTvPage from './LiveTvPage';
+import FilmsPage from './FilmsPage';
+import SeriesPage from './SeriesPage';
+import SportPage from './SportPage';
+import KidsPage from './KidsPage';
+import SubscriptionsPage from './SubscriptionsPage';
+import SettingsPage from './SettingsPage';
+import AboutPage from './AboutPage';
+import PairPage from './PairPage';
 
 export interface RouteConfig {
   name: string;
