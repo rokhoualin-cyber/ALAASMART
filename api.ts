@@ -12,13 +12,22 @@ import type {
 } from '@/types/types';
 
 export async function fetchSubscriptions(): Promise<Subscription[]> {
-  const { data, error } = await supabase
-    .from('subscriptions')
-    .select('*')
-    .order('created_at', { ascending: false })
-    .limit(50);
-  if (error) throw error;
-  return Array.isArray(data) ? data : [];
+  // Read every saved subscription in bounded pages instead of silently
+  // truncating the account to the newest 50 records.
+  const pageSize = 500;
+  const all: Subscription[] = [];
+  for (let from = 0; ; from += pageSize) {
+    const { data, error } = await supabase
+      .from('subscriptions')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .range(from, from + pageSize - 1);
+    if (error) throw error;
+    const page = Array.isArray(data) ? data : [];
+    all.push(...page);
+    if (page.length < pageSize) break;
+  }
+  return all;
 }
 
 export async function createSubscription(payload: SubscriptionInsert): Promise<void> {
